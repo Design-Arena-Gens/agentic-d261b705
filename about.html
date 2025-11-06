@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - K0MRAID Downloader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: white;
+            color: black;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid black;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .info-box {
+            padding: 24px;
+            border: 1px solid black;
+            border-radius: 3px;
+            margin-bottom: 24px;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .info-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: white;
+            color: black;
+            border: 1px solid black;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 24px;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .back-link:hover {
+            background: black;
+            color: white;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 24px;
+            border-top: 1px solid black;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+            font-size: 13px;
+            background: white;
+            padding: 2px 6px;
+            border: 1px solid black;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brand">
+        <div class="brand-name">K0MRAID Downloader</div>
+    </div>
+
+    <div class="container">
+        <h1>About</h1>
+
+        <div class="info-box">
+            <h3>What is K0MRAID Downloader?</h3>
+            <p>K0MRAID Downloader is a fast, minimalistic media downloader that allows you to download audio and video content from various platforms.</p>
+        </div>
+
+        <h2>Features</h2>
+        <ul>
+            <li>Download audio-only files</li>
+            <li>Download video-only files</li>
+            <li>Download video with audio combined</li>
+            <li>Clean, minimal interface</li>
+            <li>Fast processing with FastAPI backend</li>
+            <li>Mobile-first responsive design</li>
+        </ul>
+
+        <h2>How to Use</h2>
+        <p>Using K0MRAID Downloader is simple:</p>
+        <ol style="margin-left: 24px; margin-bottom: 16px;">
+            <li style="font-size: 14px; line-height: 1.6; margin-bottom: 8px;">Paste the URL of the media you want to download</li>
+            <li style="font-size: 14px; line-height: 1.6; margin-bottom: 8px;">Choose your preferred format (Audio, Video, or Video + Audio)</li>
+            <li style="font-size: 14px; line-height: 1.6; margin-bottom: 8px;">Click the button and your download will start</li>
+        </ol>
+
+        <h2>API Endpoints</h2>
+        <p>The backend provides three main endpoints:</p>
+        <ul>
+            <li><code>/download/youtube/audio</code> - Audio extraction</li>
+            <li><code>/download/youtube/video</code> - Video without audio</li>
+            <li><code>/download/youtube/video-audio</code> - Video with audio</li>
+        </ul>
+
+        <h2>Technical Details</h2>
+        <p>Built with modern web technologies for optimal performance:</p>
+        <ul>
+            <li>Pure HTML5, CSS3, and vanilla JavaScript</li>
+            <li>No external dependencies</li>
+            <li>FastAPI backend for fast processing</li>
+            <li>Responsive design that works on all devices</li>
+            <li>Minimal file size for quick loading</li>
+        </ul>
+
+        <div class="info-box" style="margin-top: 36px;">
+            <h3>Privacy Notice</h3>
+            <p>Downloads are processed server-side. No user data is stored or tracked. All downloads are temporary and deleted after delivery.</p>
+        </div>
+
+        <a href="index.html" class="back-link">← Back to Downloader</a>
+    </div>
+
+    <div class="footer">
+        K0MRAID Downloader &copy; 2024
+    </div>
+</body>
+</html>

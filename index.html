@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K0MRAID Downloader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: white;
+            color: black;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            padding: 24px;
+            border-bottom: 1px solid black;
+        }
+
+        .brand-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            margin-bottom: 48px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            background: white;
+            color: black;
+            border: 1px solid black;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: black;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            background: white;
+            color: black;
+            border: 1px solid black;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        button:hover {
+            background: black;
+            color: white;
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 16px;
+            border: 1px solid black;
+            border-radius: 3px;
+            font-size: 14px;
+            margin-bottom: 24px;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.error {
+            background: white;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: white;
+            color: black;
+            border: 1px solid black;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 12px;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .download-link:hover {
+            background: black;
+            color: white;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 24px;
+            border-top: 1px solid black;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: black;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="brand">
+        <div class="brand-name">K0MRAID Downloader</div>
+    </div>
+
+    <div class="container">
+        <h1>K0MRAID Downloader</h1>
+        <p class="subtitle">Fast cross-platform media downloader</p>
+
+        <div class="input-group">
+            <input type="text" id="urlInput" placeholder="Enter video or audio URL">
+        </div>
+
+        <div class="button-group">
+            <button id="audioBtn">Audio</button>
+            <button id="videoBtn">Video</button>
+            <button id="videoAudioBtn">Video + Audio</button>
+        </div>
+
+        <div id="status" class="status"></div>
+    </div>
+
+    <div class="footer">
+        <a href="about.html">About</a>
+    </div>
+
+    <script>
+        const urlInput = document.getElementById('urlInput');
+        const audioBtn = document.getElementById('audioBtn');
+        const videoBtn = document.getElementById('videoBtn');
+        const videoAudioBtn = document.getElementById('videoAudioBtn');
+        const status = document.getElementById('status');
+
+        function showStatus(message, isError = false) {
+            status.textContent = message;
+            status.className = 'status show' + (isError ? ' error' : '');
+        }
+
+        function hideStatus() {
+            status.className = 'status';
+        }
+
+        function setButtonsDisabled(disabled) {
+            audioBtn.disabled = disabled;
+            videoBtn.disabled = disabled;
+            videoAudioBtn.disabled = disabled;
+        }
+
+        async function handleDownload(type) {
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                showStatus('Please enter a URL', true);
+                return;
+            }
+
+            hideStatus();
+            setButtonsDisabled(true);
+
+            const endpoints = {
+                audio: `/download/youtube/audio?url=${encodeURIComponent(url)}`,
+                video: `/download/youtube/video?url=${encodeURIComponent(url)}`,
+                videoaudio: `/download/youtube/video-audio?url=${encodeURIComponent(url)}`
+            };
+
+            try {
+                showStatus(`Requesting ${type} download...`);
+
+                const response = await fetch(endpoints[type]);
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.detail || `Download failed: ${response.statusText}`);
+                }
+
+                const blob = await response.blob();
+                const downloadUrl = window.URL.createObjectURL(blob);
+                const contentDisposition = response.headers.get('content-disposition');
+                let filename = 'download';
+
+                if (contentDisposition) {
+                    const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+                    if (matches && matches[1]) {
+                        filename = matches[1].replace(/['"]/g, '');
+                    }
+                }
+
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(downloadUrl);
+
+                showStatus('Download started successfully!');
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, true);
+            } finally {
+                setButtonsDisabled(false);
+            }
+        }
+
+        audioBtn.addEventListener('click', () => handleDownload('audio'));
+        videoBtn.addEventListener('click', () => handleDownload('video'));
+        videoAudioBtn.addEventListener('click', () => handleDownload('videoaudio'));
+
+        urlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleDownload('videoaudio');
+            }
+        });
+    </script>
+</body>
+</html>
